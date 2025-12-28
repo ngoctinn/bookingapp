@@ -1,12 +1,11 @@
 import { atom } from "jotai";
 import {
   atomFamily,
-  atomWithDefault,
-  atomWithLazy,
   atomWithRefresh,
   atomWithReset,
   loadable,
 } from "jotai/utils";
+import { getUserInfo } from "zmp-sdk";
 import {
   Article,
   AvailableTimeSlots,
@@ -16,26 +15,23 @@ import {
   Doctor,
   Feedback,
   Inquiry,
-  Invoice,
   Service,
   SymptomDescription,
   TimeSlot,
 } from "./types";
+import { NotifiableError } from "./utils/errors";
+import { toLowerCaseNonAccentVietnamese, wait } from "./utils/miscellaneous";
 import {
   mock7DaysTimeSlots,
-  mockDoctors,
-  mockBookings,
-  mockServices,
-  mockInvoices,
   mockArticles,
-  mockDepartments,
+  mockBookings,
   mockDepartmentGroups,
-  mockSymptoms,
+  mockDepartments,
+  mockDoctors,
   mockFeedbackCategories,
+  mockServices,
+  mockSymptoms,
 } from "./utils/mock";
-import { getUserInfo } from "zmp-sdk";
-import { toLowerCaseNonAccentVietnamese, wait } from "./utils/miscellaneous";
-import { NotifiableError } from "./utils/errors";
 
 /**
  * Listings
@@ -55,8 +51,6 @@ export const departmentGroupsState =
 export const departmentsState = atom<Promise<Department[]>>(mockDepartments);
 
 export const schedulesState = atom<Promise<Booking[]>>(mockBookings);
-
-export const invoicesState = atom<Promise<Invoice[]>>(mockInvoices);
 
 export const symptomsState = atom<Promise<string[]>>(mockSymptoms);
 

@@ -1,22 +1,22 @@
 import Layout from "@/components/layout";
 import HomePage from "@/pages/home";
 import { createBrowserRouter } from "react-router-dom";
-import ServicesPage from "./pages/services";
-import CategoriesPage from "./pages/categories";
-import ExplorePage from "./pages/explore";
-import ServiceDetailPage from "./pages/detail/service";
-import NotFound from "./pages/404";
-import BookingPage from "./pages/booking";
-import ScheduleHistoryPage from "./pages/schedule/history";
-import ScheduleDetailPage from "./pages/schedule/detail";
-import ProfilePage from "./pages/profile";
-import InvoicesPage from "./pages/invoices";
-import AskPage from "./pages/ask";
-import FeedbackPage from "./pages/feedback";
-import SearchResultPage from "./pages/search";
+import { AuthGuard } from "./components/auth-guard";
 import { ErrorBoundary } from "./components/error-boundary";
+import NotFound from "./pages/404";
+import AskPage from "./pages/ask";
+import BookingPage from "./pages/booking";
+import CategoriesPage from "./pages/categories";
 import DepartmentDetailPage from "./pages/detail/department";
+import ServiceDetailPage from "./pages/detail/service";
+import ExplorePage from "./pages/explore";
+import FeedbackPage from "./pages/feedback";
 import NewsPage from "./pages/news";
+import ProfilePage from "./pages/profile";
+import ScheduleDetailPage from "./pages/schedule/detail";
+import ScheduleHistoryPage from "./pages/schedule/history";
+import SearchResultPage from "./pages/search";
+import ServicesPage from "./pages/services";
 
 const router = createBrowserRouter(
   [
@@ -98,7 +98,7 @@ const router = createBrowserRouter(
           element: <FeedbackPage />,
           handle: {
             back: true,
-            title: "Gửi phản ảnh",
+            title: "Gửi phản ánh",
           },
         },
         {
@@ -129,19 +129,30 @@ const router = createBrowserRouter(
           },
         },
         {
-          path: "/invoices",
-          element: <InvoicesPage />,
-          handle: {
-            back: true,
-            title: "Hóa đơn",
-          },
-        },
-        {
           path: "*",
           element: <NotFound />,
         },
       ],
       ErrorBoundary,
+    },
+    {
+      element: <AuthGuard />,
+      children: [
+        {
+          path: "/schedule",
+          element: <ScheduleHistoryPage />,
+        },
+        {
+          path: "/schedule/:id",
+          element: <ScheduleDetailPage />,
+          handle: { back: true, title: "Chi tiết" },
+        },
+        {
+          path: "/profile",
+          element: <ProfilePage />,
+          handle: { profile: true },
+        },
+      ],
     },
   ],
   { basename: getBasePath() }

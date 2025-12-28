@@ -1,11 +1,11 @@
 import ArrowRightIcon from "@/components/icons/arrow-right";
+import Section from "@/components/section";
 import { doctorsState } from "@/state";
-import { useAtomValue } from "jotai";
-import prescription from "@/static/services/prescription.svg";
 import calendar from "@/static/services/calendar.svg";
 import clipboard from "@/static/services/clipboard.svg";
 import heart from "@/static/services/heart.svg";
-import Section from "@/components/section";
+import prescription from "@/static/services/prescription.svg";
+import { useAtomValue } from "jotai";
 import { Action } from "./action";
 import { VisitedDoctor } from "./visited-doctor";
 
@@ -53,13 +53,7 @@ function ProfilePage() {
         <Section title="Khác">
           <div className="pt-2">
             <Action
-              label="Hóa đơn của tôi"
-              badge={3}
-              icon={<ArrowRightIcon className="h-3.5 w-3.5" />}
-              to="/invoices"
-            />
-            <Action
-              label="Gửi phản ảnh dịch vụ"
+              label="Gửi phản ánh dịch vụ"
               icon={<ArrowRightIcon className="h-3.5 w-3.5" />}
               to="/feedback"
             />

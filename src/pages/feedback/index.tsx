@@ -1,14 +1,14 @@
-import { feedbackCategoriesState, feedbackFormState } from "@/state";
-import { useAtom, useAtomValue } from "jotai";
 import FabForm from "@/components/form/fab-form";
+import FormItem from "@/components/form/item";
+import TextareaWithImageUpload from "@/components/form/textarea-with-image-upload";
+import { feedbackCategoriesState, feedbackFormState } from "@/state";
+import { promptJSON, wait } from "@/utils/miscellaneous";
+import { useAtom, useAtomValue } from "jotai";
 import { useResetAtom } from "jotai/utils";
 import { useState } from "react";
-import { promptJSON, wait } from "@/utils/miscellaneous";
-import QuestionSentSuccessfully from "../ask/success";
-import FormItem from "@/components/form/item";
-import { Input, Radio } from "zmp-ui";
-import TextareaWithImageUpload from "@/components/form/textarea-with-image-upload";
 import toast from "react-hot-toast";
+import { Input, Radio } from "zmp-ui";
+import QuestionSentSuccessfully from "../ask/success";
 
 export default function FeedbackPage() {
   const [formData, setFormData] = useAtom(feedbackFormState);
@@ -29,7 +29,7 @@ export default function FeedbackPage() {
         resetFormData();
       }}
       fab={{
-        children: "Gửi phản ảnh",
+        children: "Gửi phản ánh",
         disabled:
           !formData.title.trim() ||
           !formData.description.trim() ||
@@ -49,7 +49,7 @@ export default function FeedbackPage() {
             }
           />
         </FormItem>
-        <FormItem label="Nội dung phản ảnh">
+        <FormItem label="Nội dung phản ánh">
           <TextareaWithImageUpload
             textarea={{
               value: formData.description,
@@ -64,7 +64,7 @@ export default function FeedbackPage() {
             }}
           />
         </FormItem>
-        <FormItem label="Mục phản ảnh">
+        <FormItem label="Mục phản ánh">
           <Radio.Group
             className="flex flex-col space-y-3"
             value={formData.category}
